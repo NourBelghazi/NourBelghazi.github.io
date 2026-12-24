@@ -69,6 +69,13 @@ document.querySelectorAll('.modal').forEach(m =>
     if (e.target === m) closeModal(m.id.replace('modal-', ''));
   })
 );
+// CV : anglais ou français
+document.querySelectorAll('.cv-lang').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.cv-lang').forEach(o => o.setAttribute('aria-pressed', o === b));
+  document.getElementById('cv-iframe').src = b.dataset.cv;
+  const dl = document.querySelector('.cv-dl-btn');
+  dl.href = b.dataset.cv; dl.download = b.dataset.nom;
+}));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => closeModal(m.id.replace('modal-', '')));
 });
