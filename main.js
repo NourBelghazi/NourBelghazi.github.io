@@ -1456,9 +1456,9 @@ let tvActive = false; // visuel OFF par défaut
 // Web Audio — ambiance de la pièce en boucle (assets/ambience.mp3, faite par tools/ambience/ambience.py)
 let tvAudioCtx = null;
 let tvGainNode = null;
-const AMBIENCE = { volume: 0.22, ducked: 0.09, start: 1, length: 64 }; // ducked : quand un personnage parle ; boucle en secondes
+const AMBIENCE = { volume: 0.10, ducked: 0.045, start: 1, length: 198 }; // ducked : quand un personnage parle ; boucle en secondes
 let ambienceQuiet = false;
-const ambienceBytes = fetch('assets/ambience.mp3?v=1').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => console.warn('ambience missing:', e));
+const ambienceBytes = fetch('assets/ambience.mp3?v=3').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => console.warn('ambience missing:', e));
 
 function buildTVAudio() {
   if (tvAudioCtx) return;
