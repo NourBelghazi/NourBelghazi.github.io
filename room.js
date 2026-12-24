@@ -101,7 +101,7 @@ const gField = station(-5.9, 0, 2.4, Math.PI / 2);
 // Modèle : « Old Village Grandpa - Stylized Character » par atomizr (CC BY 4.0)
 let grandpa = null; // os animés dans look.update
 // Ce que cat.js utilise : perch = dessus du genou, watch = 1 pour qu'il regarde le chat, swat = revers de la main
-const giant = { ready: false, perch: new THREE.Vector3(), watch: 0, looking: 0, swat() {}, windup: () => false, update() {} };
+const giant = { ready: false, perch: new THREE.Vector3(), watch: 0, looking: 0, facing: 0, swat() {}, windup: () => false, update() {} };
 const SEAT_Y = -0.76, SEAT_Z = 2.15;
 // Chaise + personnage agrandis ensemble, pieds au sol ; WALL_GAP laisse passer les câbles derrière
 const SIZE = 3, WALL_GAP = 0.6;
@@ -241,13 +241,14 @@ function prepareSwat(model, bone, at, aim, turnBy) {
   const frames = Array.from({ length: Math.round((END - START) * FPS) + 1 }, (_, i) => solve(START + i / FPS));
   arm.forEach((b, i) => b.quaternion.copy(rest[i])); upper.updateMatrixWorld(true);
 
-  let t = Infinity, onHit = null;
+  let t = Infinity, onHit = null, cried = true;
   giant.windup = () => t > START + 0.3 && t < CONTACT; // le chat voit venir la main
-  giant.swat = fn => { onHit = fn; t = 0; };
+  giant.swat = fn => { onHit = fn; t = 0; cried = false; };
   giant.update = dt => {
     giant.looking += (giant.watch - giant.looking) * (1 - Math.exp(-dt * 5));
     if (t > END) return;
     t += dt;
+    if (t >= START && !cried) { cried = true; window.talk?.play('karl'); } // dialogue.js
     if (t >= CONTACT && onHit) { const fn = onHit; onHit = null; fn(); }
     const x = THREE.MathUtils.clamp((t - START) * FPS, 0, frames.length - 1), i = Math.min(x | 0, frames.length - 2);
     arm.forEach((o, n) => o.quaternion.slerpQuaternions(frames[i][n], frames[i + 1][n], x - i));
@@ -483,11 +484,14 @@ import('./lib/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().loadAsyn
   eye.scale.setScalar(6.9); eye.position.set(0, 1.06, 0.16); gBlend.add(eye);
   addHit(gBlend, 'blender', 1.5, 1.5, 0.7, 0, 1.0, 0.4);
 
-  let yaw = 0, pitch = 0, toYaw = 0, toPitch = 0, hold = 1, wait = 1.5, blink = 1; // blink : 0 → 1 pendant un clignement
+  let yaw = 0, pitch = 0, toYaw = 0, toPitch = 0, hold = 1, wait = 1.5, blink = 1, line = -1; // blink : 0 → 1 pendant un clignement
   const seen = new THREE.Vector3();
   blenderEye = { lids, ball, update(dt) {
+    const said = window.talk?.id === 'blender' && talk.speaking ? talk.line : -1;
+    if (said !== line) { line = said; hold = 0; }
     if ((hold -= dt) <= 0) {
-      if (Math.random() < 0.25) { // de temps en temps, il fixe le visiteur
+      if (line === 7) { toYaw = 0; toPitch = 0.46; hold = 9; } // il parle du chat, juste en dessous
+      else if (Math.random() < (line >= 0 ? 0.8 : 0.25)) { // de temps en temps, il fixe le visiteur ; presque toujours quand il lui parle
         eye.worldToLocal(seen.copy(camera.position)).sub(CENTER);
         toYaw = Math.atan2(seen.x, seen.z); toPitch = -Math.atan2(seen.y, Math.hypot(seen.x, seen.z)); hold = rnd(1.2, 2.2);
       } else {
@@ -530,54 +534,26 @@ Object.assign(LABELS, {
 });
 
 // ═════════════════════════════════════════════════════
-// ROTATION — glisser, flèches du clavier ou boutons
+// ROTATION — boutons fléchés ou flèches du clavier, un mur à la fois (pas de caméra libre)
 // ═════════════════════════════════════════════════════
 const look = (() => {
-  const QUARTER = Math.PI / 2, DRAG_PX = 6;
+  const QUARTER = Math.PI / 2;
   const HOME = camera.position.clone(), FACING = new THREE.Vector3(0.45, HOME.y, 3.0); // léger recul face au grand-père, même hauteur
   const start = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
-  const canvas = renderer.domElement;
   const hint = document.getElementById('look-hint');
   let yaw = start.y, pitch = start.x, toYaw = yaw, toPitch = pitch;
-  let ptr = null, x0 = 0, y0 = 0, px = 0, py = 0;
-  const state = { dragging: false, dragged: false, screen: 0 }; // screen : 0 bureau, 1 droite, 2 fond, 3 grand-père
-
-  canvas.style.touchAction = 'none'; // glisser au doigt sans défiler la page
-
-  canvas.addEventListener('pointerdown', e => {
-    if (ptr !== null || _modalOpen || e.button !== 0) return;
-    ptr = e.pointerId; state.dragged = false;
-    x0 = px = e.clientX; y0 = py = e.clientY;
-    canvas.setPointerCapture(ptr);
-  });
-  canvas.addEventListener('pointermove', e => {
-    if (e.pointerId !== ptr) return;
-    if (!state.dragging) {
-      if (Math.hypot(e.clientX - x0, e.clientY - y0) < DRAG_PX) return;
-      state.dragging = state.dragged = true;
-      lblEl.classList.remove('visible');
-      document.body.style.cursor = 'grabbing';
-      hint.classList.add('done');
-    }
-    const k = 1.8 / window.innerHeight;
-    toYaw += (e.clientX - px) * k;
-    toPitch = THREE.MathUtils.clamp(toPitch + (e.clientY - py) * k, -0.75, 0.6);
-    px = e.clientX; py = e.clientY;
-  });
-  const end = e => {
-    if (e.pointerId !== ptr) return;
-    ptr = null;
-    if (state.dragging) { state.dragging = false; hoverID = null; document.body.style.cursor = 'crosshair'; }
-  };
-  canvas.addEventListener('pointerup', end);
-  canvas.addEventListener('pointercancel', end);
+  let side = 0, part = 0; // mur visé (quarts de tour), portion du bureau sur téléphone
+  const state = { screen: 0 }; // screen : 0 bureau, 1 droite, 2 fond, 3 grand-père
 
   // dir = +1 vers la droite, -1 vers la gauche ; s'aligne sur le mur suivant
   function turn(dir) {
     if (_modalOpen) return;
-    const side = Math.round((start.y - toYaw) / QUARTER) + dir;
+    const portrait = camera.aspect < 1;
+    // Téléphone : le bureau dépasse de l'écran, il se regarde en trois arrêts (gauche, centre, droite)
+    if (portrait && side % 4 === 0 && Math.abs(part + dir) <= 1) part += dir;
+    else { side += dir; part = portrait && side % 4 === 0 ? -dir : 0; }
     const front = side % 4 === 0; // la vue de départ garde son cadrage d'origine
-    toYaw = (front ? start.y : 0) - side * QUARTER;
+    toYaw = (front ? start.y : 0) - side * QUARTER - part * 0.52;
     if (Math.abs(side % 4) === 2 && camera.aspect < 1) toYaw += 0.18; // téléphone : recentre le tableau noir
     if (((side % 4) + 4) % 4 === 1 && camera.aspect < 1) toYaw -= 0.11; // … et le trône
     const grandpaWall = ((side % 4) + 4) % 4 === 3;
@@ -598,21 +574,24 @@ const look = (() => {
   let last = performance.now();
   state.update = () => {
     const now = performance.now(), dt = Math.min((now - last) / 1000, 0.1); last = now;
-    const k = 1 - Math.exp(-dt * (state.dragging ? 22 : 7)); // indépendant du framerate
+    const k = 1 - Math.exp(-dt * 7); // indépendant du framerate
     yaw += (toYaw - yaw) * k; pitch += (toPitch - pitch) * k;
     camera.rotation.set(pitch, yaw, start.z, 'YXZ');
     const away = THREE.MathUtils.smoothstep(Math.sin(yaw), 0.1, 1);
     camera.position.lerpVectors(HOME, FACING, away);
     state.screen = ((Math.round((start.y - toYaw) / QUARTER) % 4) + 4) % 4;
     giant.update(dt);
+    window.talk?.update(dt); // dialogue.js
     if (!_modalOpen) blenderEye?.update(dt);
     if (!_modalOpen) window.cat?.update(dt); // cat.js
     if (!_modalOpen && state.screen !== 3) window.scientist?.update(dt); // scientist.js
     if (grandpa) { // respiration et petits mouvements de tête
       const s = now / 1000, [chest, head] = grandpa;
+      const karl = window.talk?.id === 'karl';
+      giant.facing += ((karl && talk.line > 0 ? 1 : 0) - giant.facing) * (1 - Math.exp(-dt * 3)); // le chat parti, il se tourne vers le visiteur
       chest.b.quaternion.copy(chest.rest); chest.b.rotateX(Math.sin(s * 1.5) * 0.012);
       head.b.quaternion.copy(head.rest);
-      head.b.rotateY((Math.sin(s * 0.31) * 0.14 + Math.sin(s * 0.83) * 0.05) * (1 - giant.looking) - giant.looking * 0.4);
+      head.b.rotateY((Math.sin(s * 0.31) * 0.14 + Math.sin(s * 0.83) * 0.05) * (1 - giant.looking) * (1 - giant.facing * 0.7) - giant.looking * 0.4);
       head.b.rotateX(Math.sin(s * 0.47) * 0.04 + 0.3 + giant.looking * 0.2);
     }
   };

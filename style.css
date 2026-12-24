@@ -296,7 +296,32 @@ body {
   transition: opacity 0.6s;
 }
 
-.look-hint.done { opacity: 0; }
+.look-hint.done, body:has(.modal.open) .look-hint { opacity: 0; }
+
+/* Sous-titres des personnages (dialogue.js) */
+.subtitles {
+  position: fixed;
+  bottom: 44px;
+  left: 50%;
+  z-index: 101; /* lisibles aussi par-dessus une fiche ouverte */
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(760px, calc(100vw - 32px));
+  padding: 8px 18px 10px;
+  background: rgba(8, 5, 2, 0.78);
+  font-family: 'VT323', monospace;
+  font-size: 30px;
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  color: #f6ead0;
+  text-shadow: 0 2px 0 #000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.subtitles.on { opacity: 1; }
+.subtitles b { display: block; font-size: 20px; font-weight: 400; letter-spacing: 3px; color: #ffb840; }
 
 /* Petits écrans : boutons dans les coins du bas pour ne pas couvrir les objets */
 @media (max-width: 700px) {
@@ -308,7 +333,13 @@ body {
   }
 
   .look-hint { bottom: 34px; font-size: 18px; letter-spacing: 1px; }
+  .subtitles { bottom: 90px; font-size: 24px; }
 }
+
+/* Fiche ouverte : une petite ligne tout en bas, sans couvrir les boutons */
+body:has(.modal.open) .subtitles { bottom: 3px; max-width: calc(100vw - 16px); padding: 2px 12px 3px; font-size: 21px; line-height: 1; }
+body:has(.modal.open) .subtitles b { display: inline; margin-right: 10px; font-size: 17px; letter-spacing: 2px; }
+@media (max-width: 700px) { body:has(.modal.open) .subtitles { font-size: 18px; } }
 
 /* ── MODALS ── */
 .modal {
@@ -578,368 +609,119 @@ body {
   text-shadow: 0 0 12px #cc66ff;
 }
 
-/* ── PROJECT CARD — style feuille de papier vieilli ── */
-.modal-project {
-  width: min(780px, 95vw);
-  background:
-    /* Taches de café subtiles */
-    radial-gradient(ellipse 12% 8% at 82% 18%, rgba(90, 50, 10, 0.07) 0%, transparent 100%),
-    radial-gradient(ellipse 8% 5% at 15% 72%, rgba(80, 45, 8, 0.05) 0%, transparent 100%),
-    /* Base papier vieilli */
-    linear-gradient(160deg, #f2e8cc 0%, #ede0b6 35%, #e8d9a8 65%, #ecddb0 100%);
-  border-radius: 3px;
-  overflow: hidden auto;
-  box-shadow:
-    0 2px 0 #c8a870,
-    0 4px 1px rgba(0, 0, 0, 0.15),
-    0 8px 40px rgba(0, 0, 0, 0.85),
-    inset 0 0 80px rgba(120, 80, 20, 0.06);
-  font-family: 'Courier Prime', monospace;
-  color: #1a0e04;
-  position: relative;
-  border: 1px solid #b89a60;
-  border-bottom: 3px solid #a08040;
-}
+/* ── FICHES DES PROJETS ──
+   Ordre de lecture voulu : image, titre, accroche, bouton, preuves, détails.
+   Un aplat de couleur par projet ; --vif est réservé au seul gros bouton. */
+.card { background: rgba(8, 6, 5, .74); backdrop-filter: none; padding: 16px 64px 44px; }
+body:has(.card.open) .turn-btn { visibility: hidden; }
+.card--pacman { --fond: #1b2a8c; --encre: #fff3c4; --vif: #ffd92e; --sur-vif: #14206b; }
+.card--dino { --fond: #d9d4c8; --encre: #2b2a28; --vif: #2b2a28; --sur-vif: #f1ede3; }
+.card--snake { --fond: #b7d14a; --encre: #1f2a0c; --vif: #1f2a0c; --sur-vif: #dcec8f; }
+.card--ordi { --fond: #0f3d2e; --encre: #d8f5d0; --vif: #8df08a; --sur-vif: #0b2c21; }
+.card--postit { --fond: #f2cf4a; --encre: #2a2110; --vif: #2a2110; --sur-vif: #ffe891; }
+.card--renderer { --fond: #8e1f24; --encre: #fbe9d2; --vif: #f0c56a; --sur-vif: #4d0f13; }
+.card--fieldshift { --fond: #2f5d3a; --encre: #f3eed2; --vif: #f0d264; --sur-vif: #1d3b25; }
+.card--blender { --fond: #e87d0d; --encre: #22130a; --vif: #22130a; --sur-vif: #ffc588; }
+.card--casque { --fond: #f0b21c; --encre: #2a1d05; --vif: #2a1d05; --sur-vif: #ffe09a; }
+.card--livres { --fond: #5b1d22; --encre: #f6e6cf; --vif: #e9b44c; --sur-vif: #35100f; }
 
-/* Lignes horizontales de réglure */
-.modal-project::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: repeating-linear-gradient(to bottom,
-      transparent 0, transparent 27px,
-      rgba(100, 70, 20, 0.07) 27px, rgba(100, 70, 20, 0.07) 28px);
-}
-
-/* Close — tampon rouge vintage */
-.modal-project .modal-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  z-index: 20;
-  background: transparent;
-  border: 2px solid #8b1a0a;
-  color: #8b1a0a;
-  font-size: 13px;
-  font-family: 'Courier Prime', monospace;
-  font-weight: 700;
-  width: 28px;
-  height: 28px;
-  border-radius: 2px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-  transition: background 0.15s, color 0.15s;
-  opacity: 0.75;
-}
-
-.modal-project .modal-close:hover {
-  background: #8b1a0a;
-  color: #f2e8cc;
-  opacity: 1;
-}
-
-/* Screenshot — cadre photo avec bord papier */
-.proj-screenshot {
-  width: calc(100% - 48px);
-  height: auto;
-  max-height: min(420px, 42vh);
-  object-fit: contain;
-  object-position: center;
-  display: block;
-  margin: 0 24px;
-  border: 1px solid #b89a60;
-  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.25), inset 0 0 0 3px rgba(255, 240, 200, 0.5);
-  filter: sepia(0.18) contrast(0.95);
-  background: #e8d8a0;
-  position: relative;
-  z-index: 1;
-}
-
-/* Footer sous le screenshot */
-.proj-footer {
-  padding: 18px 28px 26px;
-  background: transparent;
-  position: relative;
-  z-index: 1;
-}
-
-.proj-footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.proj-footer .proj-link {
-  flex: 1 1 220px;
-  justify-content: center;
-}
-
-/* Icône GitHub seulement sur les liens GitHub */
-.proj-link:not([href*="github.com"])::before {
-  display: none;
-}
-
-/* Body — zone de texte */
-.proj-body {
-  padding: 30px 32px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  position: relative;
-  z-index: 1;
-}
-
-/* No image — padding haut plus grand */
-.modal-project--noimg .proj-body {
-  padding-top: 44px;
-}
-
-/* Header : icône + titre + tags */
-.proj-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.proj-icon {
-  font-size: 42px;
-  line-height: 1;
-  flex-shrink: 0;
-  filter: drop-shadow(1px 1px 0 rgba(80, 40, 0, 0.2));
-}
-
-.proj-header>div {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-/* Titre machine à écrire avec underline encre */
-.proj-title {
-  font-family: 'VT323', monospace;
-  font-size: 30px;
-  letter-spacing: 3px;
-  color: #2a1200;
-  margin: 0;
-  line-height: 1;
-  border-bottom: 2px solid rgba(80, 40, 10, 0.25);
-  padding-bottom: 4px;
-}
-
-/* Tags — tampons encre foncée */
-.proj-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.proj-tags span {
-  font-family: 'Courier Prime', monospace;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  padding: 2px 10px;
-  border: 1.5px solid rgba(60, 30, 5, 0.45);
-  color: rgba(60, 30, 5, 0.75);
-  border-radius: 1px;
-  background: rgba(120, 70, 10, 0.06);
-}
-
-/* Divider — trait d'encre horizontal */
-.proj-body>hr {
-  border: none;
-  border-top: 1px solid rgba(100, 60, 10, 0.2);
-  margin: 0;
-}
-
-/* Description — machine à écrire */
-.proj-desc {
-  font-size: 14px;
-  line-height: 1.85;
-  color: #2c1804;
-  margin: 0;
-}
-
-.proj-desc code {
-  font-family: 'Courier Prime', monospace;
-  background: rgba(80, 40, 0, 0.07);
-  border: 1px solid rgba(80, 40, 0, 0.18);
-  padding: 0 5px;
-  border-radius: 1px;
-  font-size: 12.5px;
-  color: #4a2200;
-}
-
-/* ── READING LIST — book entries ── */
-.book-entry {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 14px 0;
-  border-bottom: 1px solid rgba(80, 45, 10, 0.15);
-}
-
-.book-entry:last-child {
-  border-bottom: none;
-}
-
-.book-cover {
-  width: 60px;
-  height: 80px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 1px solid #b89a60;
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.22);
-  filter: sepia(0.12);
-  background: #e8d8a0;
-}
-
-.book-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.book-title {
-  font-family: 'Courier Prime', monospace;
-  font-size: 13px;
-  font-weight: 700;
-  color: #1e0f04;
-  margin: 0;
-  line-height: 1.4;
-}
-
-.book-author {
-  font-family: 'Courier Prime', monospace;
-  font-size: 11px;
-  color: rgba(60, 30, 5, 0.6);
-  margin: 0;
-  font-style: italic;
-}
-
-.book-progress-wrap {
-  width: 100%;
-  height: 7px;
-  background: rgba(80, 45, 10, 0.12);
-  border: 1px solid rgba(80, 45, 10, 0.20);
-  border-radius: 1px;
+.card-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr);
+  width: min(1200px, 100%);
+  max-height: calc(100vh - 60px);
   overflow: hidden;
-  margin-top: 4px;
+  border-radius: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 15px/1.5 'Archivo', system-ui, sans-serif;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, .55);
 }
+.card-box.card-solo { display: block; width: min(520px, 100%); overflow-y: auto; }
+.card-box a, .card-box button, .card-box summary { cursor: pointer; }
+.card-box :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-.book-progress-bar {
-  height: 100%;
-  background: linear-gradient(90deg, #5a2e08, #8b4a14);
-  border-radius: 1px;
-  transition: width 0.6s ease;
+.card-box .modal-close {
+  position: absolute; top: 10px; right: 10px; float: none; margin: 0; padding: 0;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; background: none; color: var(--encre); z-index: 6;
 }
+.card-box .modal-close:hover { background: var(--encre); color: var(--fond); }
 
-.book-progress-label {
-  font-family: 'Courier Prime', monospace;
-  font-size: 10.5px;
-  letter-spacing: 1px;
-  color: rgba(60, 30, 5, 0.55);
-  align-self: flex-end;
+.card-text { display: flex; flex-direction: column; padding: 30px 32px 24px; overflow-y: auto; }
+.card-title { font: 400 60px/.8 'VT323', monospace; text-wrap: balance; padding-right: 40px; }
+.card-hook { margin-top: 18px; font-size: 20px; line-height: 1.3; font-weight: 600; text-wrap: pretty; }
+.card-cta {
+  margin-top: 22px; padding: 17px 20px; text-align: center; text-decoration: none;
+  background: var(--vif); color: var(--sur-vif); font-size: 18px; font-weight: 700; line-height: 1.1;
 }
+.card-cta:hover { background: var(--encre); color: var(--fond); }
+.card-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.card-duo > a { display: grid; place-items: center; margin: 0; padding: 16px 8px; text-align: center; text-decoration: none; font-size: 17px; font-weight: 700; line-height: 1.1; }
+.card-second { color: inherit; box-shadow: inset 0 0 0 2px var(--vif); }
+.card-second:hover { background: var(--encre); color: var(--fond); }
+.card-note { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+.card-facts { margin-top: 24px; }
+.card-facts dt { font-weight: 700; }
+.card-facts dd { margin: 0 0 12px; }
+.card-text code { font: 700 .95em 'Courier Prime', monospace; }
+.card-foot { margin-top: auto; padding-top: 12px; font-size: 13px; line-height: 1.45; }
+.card-foot a { color: inherit; }
+.card-foot > a { display: inline-block; padding: 6px 0; font-size: 15px; font-weight: 600; text-underline-offset: 3px; }
+.card-foot summary { padding: 4px 0; }
+.card-foot details p { font-size: 12px; }
 
-.book-link {
-  color: #3a1800;
-  text-decoration: underline dotted rgba(60, 30, 5, 0.4);
-  transition: color 0.15s;
-}
+/* Images : la hauteur de la scène suit le format des captures */
+.card-view { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #121110; color: #efe9dc; --ratio: 16 / 9; }
+.card--postit { --ratio: 2; }
+.card--pacman { --ratio: 1.35; }
+.shot-stage { position: relative; flex: 1 1 auto; min-height: 0; aspect-ratio: var(--ratio); max-height: 100%; }
+.shot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.is-big .shot-img { cursor: zoom-out; }
+.is-loading .shot-img { opacity: 0; }
+.shot-state { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font-size: 14px; }
+.shot-btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: rgba(18, 17, 16, .78); color: #efe9dc; }
+.shot-btn:hover { background: #efe9dc; color: #121110; }
+.shot-prev, .shot-next { top: calc(50% - 32px); height: 64px; }
+.shot-prev { left: 0; }
+.shot-next { right: 0; }
+.shot-zoom { right: 0; bottom: 0; }
+.shot-bar { display: flex; align-items: center; gap: 16px; padding: 12px 18px; font-size: 14px; line-height: 1.35; }
+.shot-caption { flex: 1; }
+.shot-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.shot-strip { position: relative; display: flex; flex: none; gap: 6px; padding: 0 18px 14px; overflow-x: auto; scrollbar-width: none; }
+.shot-mini { flex: none; padding: 0; border: 0; background: none; line-height: 0; opacity: .45; }
+.shot-mini img { width: 72px; height: 46px; }
+.shot-mini:hover { opacity: .85; }
+.shot-mini[aria-current="true"] { opacity: 1; box-shadow: 0 4px 0 #efe9dc; }
+.is-big { grid-template-columns: 1fr; width: 100%; height: calc(100vh - 60px); }
+.is-big .card-text { display: none; }
+.is-big .shot-stage { aspect-ratio: auto; }
+.is-big .modal-close { background: rgba(18, 17, 16, .78); color: #efe9dc; top: 0; right: 0; }
 
-.book-link:hover {
-  color: #7a3010;
-  text-decoration: underline;
-}
+/* Livres */
+.book-list { list-style: none; margin: 18px 0 0; padding: 0; }
+.book-list li { display: flex; gap: 18px; align-items: center; padding: 7px 0; }
+.book-list img { width: 56px; height: 78px; object-fit: cover; background: #35100f; }
+.book-list div { flex: 1; display: flex; flex-direction: column; font-size: 14px; }
+.book-list a { color: inherit; font-size: 17px; font-weight: 600; line-height: 1.25; }
+.book-progress { height: 6px; margin: 8px 0 4px; background: #35100f; }
+.book-progress i { display: block; height: 100%; background: var(--vif); }
 
-/* ── PLAY button (TeaVM) ── */
-.proj-play-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.proj-credit { margin: 0 30px 18px; font-size: 11px; line-height: 1.5; color: #4a3520; }
-.proj-credit a { color: inherit; }
-
-.proj-play-btn {
-  flex-shrink: 0; white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-family: 'Courier Prime', monospace;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #f2e8cc;
-  background: #1a3a1a;
-  padding: 9px 20px;
-  border-radius: 2px;
-  text-decoration: none;
-  border: 1px solid #2a5a2a;
-  box-shadow: 2px 2px 0 #0a1a0a;
-  transition: opacity 0.15s, transform 0.12s;
-}
-
-.proj-play-btn:hover {
-  opacity: 0.85;
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 #0a1a0a;
-}
-
-.proj-play-note {
-  font-family: 'Courier Prime', monospace;
-  font-size: 11px;
-  letter-spacing: 0.5px;
-  color: #000000;
-  font-style: italic;
-  font-weight: 600;
-}
-
-/* GitHub link — tampon/cachet vintage */
-.proj-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-family: 'Courier Prime', monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #f2e8cc;
-  background: #3a1e08;
-  padding: 12px 24px;
-  border-radius: 2px;
-  text-decoration: none;
-  transition: opacity 0.18s, transform 0.12s;
-  box-shadow: 2px 2px 0 #1a0a02, 3px 3px 12px rgba(0, 0, 0, 0.3);
-  border: 1px solid #1a0a02;
-}
-
-.proj-link::before {
-  content: '';
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  flex-shrink: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2e8cc'%3E%3Cpath d='M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.1.82-.26.82-.58v-2.02c-3.34.72-4.04-1.61-4.04-1.61-.54-1.38-1.34-1.74-1.34-1.74-1.08-.74.08-.72.08-.72 1.2.08 1.82 1.22 1.82 1.22 1.07 1.82 2.8 1.3 3.48.98.1-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.26 2.88.12 3.18.78.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.42.36.8 1.1.8 2.22v3.3c0 .32.22.7.82.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z'/%3E%3C/svg%3E") no-repeat center/contain;
-}
-
-.proj-link:hover {
-  opacity: 0.85;
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 #1a0a02;
+@media (max-width: 820px) {
+  .card { padding: 58px 10px 40px; }
+  .card-box { display: block; max-height: calc(100vh - 98px); overflow-y: auto; }
+  .card-box:not(.card-solo) .modal-close { position: sticky; top: 0; right: auto; margin: 0 0 -44px auto; flex: none; background: rgba(18, 17, 16, .78); color: #efe9dc; }
+  .shot-stage { max-height: 40vh; width: 100%; }
+  .shot-bar { padding: 10px 14px; }
+  .shot-bar:has(.shot-count) { min-height: 58px; }
+  .shot-strip { padding: 0 14px 12px; }
+  .card-text { padding: 24px 20px 20px; overflow: visible; }
+  .card-title { font-size: 52px; }
+  .card-box:not(.card-solo) .card-title { padding-right: 0; }
+  .is-big { display: flex; flex-direction: column; height: calc(100vh - 98px); }
+  .is-big .card-view { flex: 1; }
+  .is-big .shot-stage { max-height: none; }
 }
 
 /* ── CV PDF VIEWER ── */

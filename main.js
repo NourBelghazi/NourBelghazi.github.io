@@ -1306,7 +1306,7 @@ window.addEventListener('mousemove', e => {
   _rafMousePending = true;
   requestAnimationFrame(() => {
     _rafMousePending = false;
-    if (_modalOpen || !_overCanvas || window.look?.dragging) { lblEl.classList.remove('visible'); return; }
+    if (_modalOpen || !_overCanvas) { lblEl.classList.remove('visible'); return; }
     mouse.x = (_lastMouseX / window.innerWidth) * 2 - 1;
     mouse.y = -(_lastMouseY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
@@ -1361,7 +1361,6 @@ function _playCan(ac) {
 
 window.addEventListener('click', e => {
   if (_modalOpen || e.target !== renderer.domElement) return; // modal ouvert ou clic sur un bouton
-  if (window.look?.dragged) { window.look.dragged = false; return; } // fin d'un glissement, pas un clic
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
@@ -1454,42 +1453,38 @@ const tvCtx = tvCanvas.getContext('2d');
 
 let tvActive = false; // visuel OFF par défaut
 
-// Web Audio — bruit blanc TV
+// Web Audio — ambiance de la pièce en boucle (assets/ambience.mp3, faite par tools/ambience/ambience.py)
 let tvAudioCtx = null;
-let tvNoiseNode = null;
 let tvGainNode = null;
-let tvFilterNode = null;
+const AMBIENCE = { volume: 0.22, ducked: 0.09, start: 1, length: 64 }; // ducked : quand un personnage parle ; boucle en secondes
+let ambienceQuiet = false;
+const ambienceBytes = fetch('assets/ambience.mp3?v=1').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).catch(e => console.warn('ambience missing:', e));
 
 function buildTVAudio() {
   if (tvAudioCtx) return;
   tvAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
   tvGainNode = tvAudioCtx.createGain();
   tvGainNode.gain.setValueAtTime(0, tvAudioCtx.currentTime);
-
-  // Filtre passe-bande → character TV analogique (pas de grave ni de très haut)
-  tvFilterNode = tvAudioCtx.createBiquadFilter();
-  tvFilterNode.type = 'bandpass';
-  tvFilterNode.frequency.value = 2800;
-  tvFilterNode.Q.value = 0.6;
-
-  // Bruit blanc (ScriptProcessor → worklet would be better but this works)
-  const bufSize = 4096;
-  tvNoiseNode = tvAudioCtx.createScriptProcessor(bufSize, 0, 1);
-  tvNoiseNode.onaudioprocess = e => {
-    const out = e.outputBuffer.getChannelData(0);
-    for (let i = 0; i < out.length; i++) out[i] = Math.random() * 2 - 1;
-  };
-
-  tvNoiseNode.connect(tvFilterNode);
-  tvFilterNode.connect(tvGainNode);
   tvGainNode.connect(tvAudioCtx.destination);
+  ambienceBytes.then(bytes => bytes && tvAudioCtx.decodeAudioData(bytes)).then(buffer => {
+    if (!buffer) return;
+    const src = tvAudioCtx.createBufferSource();
+    src.buffer = buffer; src.loop = true;
+    src.loopStart = AMBIENCE.start; src.loopEnd = AMBIENCE.start + AMBIENCE.length; // le fichier déborde des deux côtés : reprise inaudible
+    src.connect(tvGainNode); src.start(0, AMBIENCE.start);
+  }).catch(e => console.warn('ambience failed:', e));
 }
-
+// Baisse l'ambiance pendant les dialogues (dialogue.js)
+function setAmbienceQuiet(quiet) {
+  if (quiet === ambienceQuiet) return;
+  ambienceQuiet = quiet;
+  if (soundOn && tvAudioCtx) tvGainNode.gain.setTargetAtTime(quiet ? AMBIENCE.ducked : AMBIENCE.volume, tvAudioCtx.currentTime, quiet ? 0.25 : 0.9);
+}
 function startTVSound() {
   buildTVAudio();
   const doStart = () => {
     tvGainNode.gain.cancelScheduledValues(tvAudioCtx.currentTime);
-    tvGainNode.gain.setTargetAtTime(0.025, tvAudioCtx.currentTime, 0.12);
+    tvGainNode.gain.setTargetAtTime(ambienceQuiet ? AMBIENCE.ducked : AMBIENCE.volume, tvAudioCtx.currentTime, 0.4);
   };
   if (tvAudioCtx.state === 'suspended') {
     tvAudioCtx.resume().then(doStart);

@@ -7,9 +7,9 @@
   <title>NB.DEV — RETRO PORTFOLIO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Courier+Prime:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=VT323&family=Archivo:wght@400;600;700&family=Press+Start+2P&family=Courier+Prime:wght@400;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 
 <body>
@@ -133,7 +133,8 @@
   <!-- Rotation de la pièce -->
   <button class="turn-btn turn-left" data-turn="-1" aria-label="Turn left">◀</button>
   <button class="turn-btn turn-right" data-turn="1" aria-label="Turn right">▶</button>
-  <div id="look-hint" class="look-hint">DRAG TO LOOK AROUND</div>
+  <div id="look-hint" class="look-hint">USE THE ARROWS TO LOOK AROUND</div>
+  <div id="subtitles" class="subtitles" aria-live="polite"><b></b><span></span></div>
 
   <!-- ═══════════ MODALS ═══════════ -->
 
@@ -152,272 +153,265 @@
     </div>
   </div>
 
-  <!-- PAC-MAN Project Card -->
-  <div class="modal" id="modal-pacman" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project">
-      <button class="modal-close" data-close="modal-pacman">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">PAC-MAN</h2>
-          <div class="proj-tags"><span>Java</span><span>Swing</span></div>
+  <!-- FICHES DES PROJETS (images : gallery.js) -->
+  <div class="modal card card--pacman" id="modal-pacman" role="dialog" aria-modal="true" aria-labelledby="titre-pacman">
+    <div class="modal-inner card-box">
+      <button class="modal-close" data-close="modal-pacman" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-view"></div>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-pacman">Pac-Man</h2>
+        <p class="card-hook">One of my very first Java projects, and I was too proud of it to leave it out of my portfolio.</p>
+        <a class="card-cta" href="games/pacman/index.html" target="_blank" rel="noopener">Play Pac-Man</a>
+        <p class="card-note">Fair warning: Pac-Man is pretty hard to steer. I'll patch that later.</p>
+        <dl class="card-facts">
+          <dt>Ghosts</dt>
+          <dd>Power pellets, scared ghosts and combo scoring.</dd>
+          <dt>Maze</dt>
+          <dd>Cherry bonuses, and tunnels that wrap around.</dd>
+          <dt>Difficulty</dt>
+          <dd>Every level gets harder.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>Java, Swing. Web version transpiled with TeaVM.</p>
+          <a href="https://github.com/NourBelghazi/PacMan" target="_blank" rel="noopener">Source code</a>
         </div>
-        <p class="proj-desc">A faithful Pac-Man clone built in Java with Swing — power pellets, scared ghosts, combo
-          scoring, cherry bonuses, tunnel wrapping and progressive level difficulty.</p>
-        <div class="proj-play-row">
-          <a class="proj-play-btn" href="games/pacman/index.html" target="_blank" rel="noopener">▶ PLAY</a>
-          <span class="proj-play-note">Java to Web transpilation using TeaVM.</span>
-        </div>
-      </div>
-      <img class="proj-screenshot" src="https://github.com/user-attachments/assets/13968b4c-4309-4f0a-aaf3-c7591eb200aa"
-        alt="Pac-Man screenshot" loading="lazy">
-      <div class="proj-footer">
-        <a class="proj-link" href="https://github.com/NourBelghazi/PacMan" target="_blank" rel="noopener">View on GitHub
-          →</a>
       </div>
     </div>
   </div>
 
-  <!-- DINO ADVENTURE Project Card -->
-  <div class="modal" id="modal-dino" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project">
-      <button class="modal-close" data-close="modal-dino">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">CHROME DINOSAUR</h2>
-          <div class="proj-tags"><span>Java</span><span>Swing</span></div>
+  <div class="modal card card--dino" id="modal-dino" role="dialog" aria-modal="true" aria-labelledby="titre-dino">
+    <div class="modal-inner card-box">
+      <button class="modal-close" data-close="modal-dino" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-view"></div>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-dino">Chrome Dinosaur</h2>
+        <p class="card-hook">The game Chrome gives you when the Internet is down, rebuilt in Java.</p>
+        <a class="card-cta" href="games/dino/index.html" target="_blank" rel="noopener">Play the dinosaur game</a>
+        <p class="card-note">Runs in your browser, nothing to install.</p>
+        <dl class="card-facts">
+          <dt>Obstacles</dt>
+          <dd>Big cacti to jump and animated birds to duck under.</dd>
+          <dt>Pace</dt>
+          <dd>The track keeps speeding up as you go.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>Java, Swing. Web version transpiled with TeaVM.</p>
+          <a href="https://github.com/NourBelghazi/ChromeDinosaur" target="_blank" rel="noopener">Source code</a>
         </div>
-        <p class="proj-desc">A Java/Swing recreation of the Chrome offline Dino game — ducking, animated birds, big
-          cacti, scrolling track, clouds and progressive speed difficulty.</p>
-        <div class="proj-play-row">
-          <a class="proj-play-btn" href="games/dino/index.html" target="_blank" rel="noopener">▶ PLAY</a>
-          <span class="proj-play-note">Java to Web transpilation using TeaVM.</span>
-        </div>
-      </div>
-      <img class="proj-screenshot" src="assets/dino-preview.png" alt="Dinosaur game screenshot" loading="lazy">
-      <div class="proj-footer">
-        <a class="proj-link" href="https://github.com/NourBelghazi/ChromeDinosaur" target="_blank" rel="noopener">View
-          on GitHub →</a>
       </div>
     </div>
   </div>
 
-  <!-- RETRO SNAKE Project Card -->
-  <div class="modal" id="modal-snake" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project modal-project--noimg">
-      <button class="modal-close" data-close="modal-snake">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">RETRO SNAKE</h2>
-          <div class="proj-tags"><span>JavaScript</span><span>Canvas</span></div>
+  <div class="modal card card--snake" id="modal-snake" role="dialog" aria-modal="true" aria-labelledby="titre-snake">
+    <div class="modal-inner card-box card-solo">
+      <button class="modal-close" data-close="modal-snake" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-snake">Retro Snake</h2>
+        <p class="card-hook">Classic Snake on a grid, written in plain JavaScript.</p>
+        <dl class="card-facts">
+          <dt>Feel</dt>
+          <dd>Smooth controls and a burst of particles at every bite.</dd>
+          <dt>High score</dt>
+          <dd>Saved on your machine between games.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>JavaScript, Canvas</p>
         </div>
-        <p class="proj-desc">Classic grid-based Snake built with vanilla JS and Canvas API — smooth controls, particle
-          effects on food collection and persistent local high-score.</p>
       </div>
     </div>
   </div>
 
-  <!-- PRODUCT CATALOG MANAGER Project Card -->
-  <div class="modal" id="modal-ordi" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project modal-project--noimg">
-      <button class="modal-close" data-close="modal-ordi">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">PRODUCT CATALOG MANAGER</h2>
-          <div class="proj-tags"><span>C++</span><span>OOP</span></div>
+  <div class="modal card card--ordi" id="modal-ordi" role="dialog" aria-modal="true" aria-labelledby="titre-ordi">
+    <div class="modal-inner card-box card-solo">
+      <button class="modal-close" data-close="modal-ordi" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-ordi">Product Catalog Manager</h2>
+        <p class="card-hook">A C++ product catalog built on solid object-oriented design.</p>
+        <a class="card-cta" href="https://github.com/NourBelghazi/product-catalog-manager" target="_blank" rel="noopener">Read the code</a>
+        <dl class="card-facts">
+          <dt>Polymorphism</dt>
+          <dd>Product types such as <code>Electronique</code> and <code>Vetement</code> share one interface.</dd>
+          <dt>Memory</dt>
+          <dd>Smart pointers handle object lifetime.</dd>
+          <dt>Safety</dt>
+          <dd>Design-by-contract exceptions, and product codes generated automatically.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>C++</p>
         </div>
-        <p class="proj-desc">A C++ catalog management system with polymorphic product types (<code>Electronique</code>,
-          <code>Vetement</code>), smart pointer lifetime, design-by-contract exceptions and auto-generated product
-          codes.
-        </p>
-        <a class="proj-link" href="https://github.com/NourBelghazi/product-catalog-manager" target="_blank"
-          rel="noopener">View on GitHub →</a>
       </div>
     </div>
   </div>
 
-  <!-- REAL-TIME 3D EDITOR Project Card -->
-  <div class="modal" id="modal-postit" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project">
-      <button class="modal-close" data-close="modal-postit">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">REAL-TIME 3D EDITOR</h2>
-          <div class="proj-tags"><span>C++</span><span>OpenGL</span><span>GLSL</span></div>
+  <div class="modal card card--postit" id="modal-postit" role="dialog" aria-modal="true" aria-labelledby="titre-postit">
+    <div class="modal-inner card-box">
+      <button class="modal-close" data-close="modal-postit" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-view"></div>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-postit">Real-Time 3D Editor</h2>
+        <p class="card-hook">Build a 3D scene, light it, then ray trace it.</p>
+        <div class="card-duo">
+          <a class="card-cta" href="games/editor/index.html" target="_blank" rel="noopener">Open the editor</a>
+          <a class="card-second" href="https://youtu.be/trX6NhorLJk" target="_blank" rel="noopener">Watch the demo</a>
         </div>
-        <p class="proj-desc">A 3D scene editor built as a team project — deferred rendering with a G-buffer, per-pixel
-          lighting and up to 64 dynamic lights, a ray tracer with refraction (Snell-Descartes, Fresnel) and soft
-          shadows, plus two non-photorealistic GLSL shading models: cartoon and Gooch.</p>
-        <div class="proj-play-row">
-          <a class="proj-play-btn" href="games/editor/index.html" target="_blank" rel="noopener">▶ RUN</a>
-          <span class="proj-play-note">The C++ app and its interface, compiled to WebAssembly. Best on a computer.</span>
+        <p class="card-note">Runs in your browser. Best on a computer.</p>
+        <dl class="card-facts">
+          <dt>Ray tracing</dt>
+          <dd>Soft shadows, Snell-Descartes and Fresnel refraction.</dd>
+          <dt>Lighting</dt>
+          <dd>Deferred G-buffer, per-pixel shading, up to 64 dynamic lights.</dd>
+          <dt>Stylised looks</dt>
+          <dd>Cartoon and Gooch shading in GLSL.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>Team project. C++, OpenGL, GLSL, WebAssembly.</p>
+          <a href="https://github.com/NourBelghazi/Ray_Tracer" target="_blank" rel="noopener">Source code</a>
         </div>
-      </div>
-      <img class="proj-screenshot"
-        src="https://raw.githubusercontent.com/NourBelghazi/Ray_Tracer/HEAD/media/raytracing-render.gif"
-        alt="Real-time 3D editor: ray-traced render of a scene" loading="lazy">
-      <div class="proj-footer">
-        <a class="proj-link" href="https://github.com/NourBelghazi/Ray_Tracer" target="_blank" rel="noopener">View on
-          GitHub →</a>
       </div>
     </div>
   </div>
 
-  <!-- REAL-TIME 3D RENDERER Project Card -->
-  <div class="modal" id="modal-renderer" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project">
-      <button class="modal-close" data-close="modal-renderer">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">REAL-TIME 3D RENDERER</h2>
-          <div class="proj-tags"><span>C++20</span><span>DirectX 12</span><span>HLSL</span></div>
+  <div class="modal card card--renderer" id="modal-renderer" role="dialog" aria-modal="true" aria-labelledby="titre-renderer">
+    <div class="modal-inner card-box">
+      <button class="modal-close" data-close="modal-renderer" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-view"></div>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-renderer">Real-Time 3D Renderer</h2>
+        <p class="card-hook">See what normal mapping does to a model, in real time.</p>
+        <a class="card-cta" href="games/renderer/index.html" target="_blank" rel="noopener">Open the renderer</a>
+        <p class="card-note">Runs in your browser, nothing to install.</p>
+        <dl class="card-facts">
+          <dt>DirectX 12</dt>
+          <dd>Explicit GPU resources, state transitions and CPU/GPU synchronization.</dd>
+          <dt>Shading</dt>
+          <dd>Tangent-space normal mapping, per-pixel diffuse and specular in HLSL, inspected with PIX.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>C++20, DirectX 12, HLSL. Web version compiled to WebAssembly, with DirectX 12 ported to WebGL 2.</p>
+          <a href="https://github.com/NourBelghazi/normal-mapping-renderer" target="_blank" rel="noopener">Source code</a>
+          <details>
+            <summary>3D model credits</summary>
+            <p>Room props: “<a href="https://sketchfab.com/3d-models/antique-chair-9405ab67fe28470bb324c1f7ca9e233c" target="_blank" rel="noopener">Antique chair</a>” by <a href="https://sketchfab.com/darya-web" target="_blank" rel="noopener">Darya-web</a> and “<a href="https://sketchfab.com/3d-models/real-scientist-toilet-3c273a43bbba43b3bb342ff9623bb532" target="_blank" rel="noopener">Real Scientist Toilet</a>” by <a href="https://sketchfab.com/Skibidi-toilet-maker" target="_blank" rel="noopener">skibidi toilet maker</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, optimised, trimmed and animated.</p>
+          </details>
         </div>
-        <p class="proj-desc">A real-time DirectX 12 renderer with explicit GPU resource management, state transitions
-          and CPU/GPU synchronization. Tangent-space normal mapping with per-pixel diffuse and specular lighting in
-          HLSL, inspected with PIX. Below: the same model without (left) and with (right) normal mapping.</p>
-        <div class="proj-play-row">
-          <a class="proj-play-btn" href="games/renderer/index.html" target="_blank" rel="noopener">▶ RUN</a>
-          <span class="proj-play-note">The C++ app and its interface, compiled to WebAssembly. DirectX 12 is ported to WebGL 2.</span>
-        </div>
-      </div>
-      <img class="proj-screenshot" src="assets/renderer-split.jpg" alt="Helmet rendered without and with normal mapping, side by side" loading="lazy">
-      <div class="proj-footer">
-        <a class="proj-link" href="https://github.com/NourBelghazi/normal-mapping-renderer" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <p class="proj-credit">Room props: “<a href="https://sketchfab.com/3d-models/antique-chair-9405ab67fe28470bb324c1f7ca9e233c" target="_blank" rel="noopener">Antique chair</a>”
-        by <a href="https://sketchfab.com/darya-web" target="_blank" rel="noopener">Darya-web</a> and “<a href="https://sketchfab.com/3d-models/real-scientist-toilet-3c273a43bbba43b3bb342ff9623bb532" target="_blank" rel="noopener">Real Scientist Toilet</a>”
-        by <a href="https://sketchfab.com/Skibidi-toilet-maker" target="_blank" rel="noopener">skibidi toilet maker</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, optimised, trimmed and animated.</p>
-    </div>
-  </div>
-
-  <!-- FIELD SHIFT Project Card -->
-  <div class="modal" id="modal-fieldshift" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project">
-      <button class="modal-close" data-close="modal-fieldshift">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">FIELD SHIFT</h2>
-          <div class="proj-tags"><span>Python</span><span>FastAPI</span><span>Three.js</span></div>
-        </div>
-        <p class="proj-desc">NASA Space Apps Challenge 2026 — Global Nominee and regional winner in Sherbrooke
-          (72 participants). A team-built app that recommends crop rotations adapted to climate projections, backed by a
-          19-page research paper evaluating the algorithm on six North American sites with NASA POWER and CMIP6 data.</p>
-      </div>
-      <img class="proj-screenshot" src="assets/fieldshift.jpg" alt="Field Shift home page" loading="lazy">
-      <div class="proj-footer">
-        <a class="proj-link" href="https://fieldshift-beta.vercel.app/#/accueil" target="_blank" rel="noopener">Open the app →</a>
-        <a class="proj-link" href="https://www.youtube.com/watch?v=FH_tDiDc9gg" target="_blank" rel="noopener">Watch the video →</a>
-      </div>
-      <p class="proj-credit">3D character: “<a href="https://sketchfab.com/3d-models/old-village-grandpa-stylized-character-c36bbe5b39364afc95a75ed6d9517e28" target="_blank" rel="noopener">Old Village Grandpa - Stylized Character</a>”
-        by <a href="https://sketchfab.com/atomizr" target="_blank" rel="noopener">atomizr</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, posed sitting.
-        Cat: “<a href="https://sketchfab.com/3d-models/secrete-agent-black-cat-female-116e2823f82e4960b69372a5099ed17f" target="_blank" rel="noopener">Secrete Agent Black Cat Female</a>”
-        by <a href="https://sketchfab.com/lawlietrecluze" target="_blank" rel="noopener">lawlietrecluze</a>, CC BY 4.0, rigged and animated.</p>
-    </div>
-  </div>
-
-  <!-- BLENDER Project Card -->
-  <div class="modal" id="modal-blender" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project">
-      <button class="modal-close" data-close="modal-blender">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">BLENDER</h2>
-          <div class="proj-tags"><span>C++</span><span>Open Source</span></div>
-        </div>
-        <p class="proj-desc">Open-source contributions to Blender, the 3D creation suite.</p>
-        <p class="proj-desc"><strong>Nodes &amp; Physics</strong> — diagnosed and fixed a fluid simulation bug that made particles
-          disappear from the final render (C++).<br>
-          <strong>Geometry Nodes</strong> — debugged the pipeline that displays geometry data in the 3D viewport.<br>
-          <strong>VFX &amp; Video</strong> — diagnosed and fixed audio-video sync issues in the media encoding pipeline.</p>
-      </div>
-      <p class="proj-credit">Blackboard prop: “<a href="https://sketchfab.com/3d-models/cartoon-eye-16d4bbcec1c64a8799df4b22ff422c11" target="_blank" rel="noopener">Cartoon Eye</a>”
-        by <a href="https://sketchfab.com/MushyDay" target="_blank" rel="noopener">MushyDay</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
-      <div class="proj-footer">
-        <a class="proj-link" href="https://projects.blender.org/Nour-Belghazi?tab=activity" target="_blank" rel="noopener">My contributions →</a>
       </div>
     </div>
   </div>
 
-  <!-- BATIBLOC Project Card -->
-  <div class="modal" id="modal-casque" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project modal-project--noimg">
-      <button class="modal-close" data-close="modal-casque">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">BATIBLOC</h2>
-          <div class="proj-tags"><span>In Progress</span></div>
+  <div class="modal card card--fieldshift" id="modal-fieldshift" role="dialog" aria-modal="true" aria-labelledby="titre-fieldshift">
+    <div class="modal-inner card-box">
+      <button class="modal-close" data-close="modal-fieldshift" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-view"></div>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-fieldshift">Field Shift</h2>
+        <p class="card-hook">Helps farmers choose their next crop rotation as the climate changes.</p>
+        <div class="card-duo">
+          <a class="card-cta" href="https://fieldshift-beta.vercel.app/#/accueil" target="_blank" rel="noopener">Open the app</a>
+          <a class="card-second" href="https://www.youtube.com/watch?v=FH_tDiDc9gg" target="_blank" rel="noopener">Watch the video</a>
         </div>
-        <p class="proj-desc">A construction & architecture simulation — modular block placement and structural integrity
-          mechanics. Work in progress.</p>
+        <dl class="card-facts">
+          <dt>NASA Space Apps Challenge 2026</dt>
+          <dd>Global Nominee, and regional winner in Sherbrooke among 72 participants.</dd>
+          <dt>Research</dt>
+          <dd>A 19-page paper tests the algorithm on six North American sites with NASA POWER and CMIP6 data.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>Team project in Python, FastAPI and Three.js</p>
+          <details>
+            <summary>3D model credits</summary>
+            <p>3D character: “<a href="https://sketchfab.com/3d-models/old-village-grandpa-stylized-character-c36bbe5b39364afc95a75ed6d9517e28" target="_blank" rel="noopener">Old Village Grandpa - Stylized Character</a>” by <a href="https://sketchfab.com/atomizr" target="_blank" rel="noopener">atomizr</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, posed sitting. Cat: “<a href="https://sketchfab.com/3d-models/secrete-agent-black-cat-female-116e2823f82e4960b69372a5099ed17f" target="_blank" rel="noopener">Secrete Agent Black Cat Female</a>” by <a href="https://sketchfab.com/lawlietrecluze" target="_blank" rel="noopener">lawlietrecluze</a>, CC BY 4.0, rigged and animated.</p>
+          </details>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- LIVRES -->
-  <div class="modal" id="modal-livres" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project modal-project--noimg">
-      <button class="modal-close" data-close="modal-livres">✕</button>
-      <div class="proj-body">
-        <div class="proj-header">
-          <h2 class="proj-title">READING LIST</h2>
-          <div class="proj-tags"><span>C++</span><span>Computer Science</span></div>
+  <div class="modal card card--blender" id="modal-blender" role="dialog" aria-modal="true" aria-labelledby="titre-blender">
+    <div class="modal-inner card-box card-solo">
+      <button class="modal-close" data-close="modal-blender" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-blender">Blender</h2>
+        <p class="card-hook">My contributions to the open-source 3D creation suite.</p>
+        <a class="card-cta" href="https://projects.blender.org/Nour-Belghazi?tab=activity" target="_blank" rel="noopener">See my contributions</a>
+        <dl class="card-facts">
+          <dt>Nodes &amp; Physics</dt>
+          <dd>Fixed a fluid simulation bug that made particles disappear from the final render.</dd>
+          <dt>Geometry Nodes</dt>
+          <dd>Debugged the pipeline that displays geometry data in the 3D viewport.</dd>
+          <dt>VFX &amp; Video</dt>
+          <dd>Fixed audio-video sync issues in the media encoding pipeline.</dd>
+        </dl>
+        <div class="card-foot">
+          <p>C++, open source</p>
+          <details>
+            <summary>3D model credits</summary>
+            <p>Blackboard prop: “<a href="https://sketchfab.com/3d-models/cartoon-eye-16d4bbcec1c64a8799df4b22ff422c11" target="_blank" rel="noopener">Cartoon Eye</a>” by <a href="https://sketchfab.com/MushyDay" target="_blank" rel="noopener">MushyDay</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+          </details>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="book-entry">
-          <img class="book-cover" src="https://covers.openlibrary.org/b/isbn/1798834065-M.jpg"
-            alt="C++17 In Detail cover" loading="lazy">
-          <div class="book-info">
-            <p class="book-title"><a class="book-link" href="https://www.amazon.ca/dp/1798834065" target="_blank"
-                rel="noopener">C++17 In Detail</a></p>
-            <p class="book-author">Bartłomiej Filipek</p>
-            <div class="book-progress-wrap">
-              <div class="book-progress-bar" style="width:40%"></div>
+  <div class="modal card card--casque" id="modal-casque" role="dialog" aria-modal="true" aria-labelledby="titre-casque">
+    <div class="modal-inner card-box card-solo">
+      <button class="modal-close" data-close="modal-casque" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-casque">Batibloc</h2>
+        <p class="card-hook">Place modular blocks and keep the structure standing.</p>
+        <div class="card-foot">
+          <p>Construction and architecture simulation. Work in progress.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal card card--livres" id="modal-livres" role="dialog" aria-modal="true" aria-labelledby="titre-livres">
+    <div class="modal-inner card-box card-solo">
+      <button class="modal-close" data-close="modal-livres" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="card-text">
+        <h2 class="card-title" id="titre-livres">Reading List</h2>
+        <p class="card-hook">The C++ and computer science books I am working through.</p>
+        <ul class="book-list">
+          <li>
+            <img src="https://covers.openlibrary.org/b/isbn/1798834065-M.jpg" alt="" loading="lazy">
+            <div>
+              <a href="https://www.amazon.ca/dp/1798834065" target="_blank" rel="noopener">C++17 In Detail</a>
+              <span>Bartłomiej Filipek</span>
+              <span class="book-progress"><i style="width:40%"></i></span>
+              <span>4 / 10</span>
             </div>
-            <span class="book-progress-label">4 / 10</span>
-          </div>
-        </div>
-
-        <div class="book-entry">
-          <img class="book-cover" src="https://images-na.ssl-images-amazon.com/images/P/B0B1CDKZXL.01.L.jpg"
-            alt="C++ Best Practices cover" loading="lazy">
-          <div class="book-info">
-            <p class="book-title"><a class="book-link" href="https://www.amazon.ca/dp/B0B1CDKZXL" target="_blank"
-                rel="noopener">C++ Best Practices</a></p>
-            <p class="book-author">Jason Turner</p>
-            <div class="book-progress-wrap">
-              <div class="book-progress-bar" style="width:50%"></div>
+          </li>
+          <li>
+            <img src="https://images-na.ssl-images-amazon.com/images/P/B0B1CDKZXL.01.L.jpg" alt="" loading="lazy">
+            <div>
+              <a href="https://www.amazon.ca/dp/B0B1CDKZXL" target="_blank" rel="noopener">C++ Best Practices</a>
+              <span>Jason Turner</span>
+              <span class="book-progress"><i style="width:50%"></i></span>
+              <span>5 / 10</span>
             </div>
-            <span class="book-progress-label">5 / 10</span>
-          </div>
-        </div>
-
-        <div class="book-entry">
-          <img class="book-cover" src="https://covers.openlibrary.org/b/isbn/048648582X-M.jpg"
-            alt="Data Structures and Algorithm Analysis cover" loading="lazy">
-          <div class="book-info">
-            <p class="book-title"><a class="book-link" href="https://www.amazon.ca/dp/048648582X" target="_blank"
-                rel="noopener">Data Structures & Algorithm Analysis in C++</a></p>
-            <p class="book-author">Mark Allen Weiss</p>
-            <div class="book-progress-wrap">
-              <div class="book-progress-bar" style="width:30%"></div>
+          </li>
+          <li>
+            <img src="https://covers.openlibrary.org/b/isbn/048648582X-M.jpg" alt="" loading="lazy">
+            <div>
+              <a href="https://www.amazon.ca/dp/048648582X" target="_blank" rel="noopener">Data Structures &amp; Algorithm Analysis in C++</a>
+              <span>Mark Allen Weiss</span>
+              <span class="book-progress"><i style="width:30%"></i></span>
+              <span>3 / 10</span>
             </div>
-            <span class="book-progress-label">3 / 10</span>
-          </div>
-        </div>
-
-        <div class="book-entry">
-          <img class="book-cover" src="https://covers.openlibrary.org/b/isbn/1098113160-M.jpg"
-            alt="C++ Software Design cover" loading="lazy">
-          <div class="book-info">
-            <p class="book-title"><a class="book-link" href="https://www.amazon.ca/dp/1098113160" target="_blank"
-                rel="noopener">C++ Software Design</a></p>
-            <p class="book-author">Klaus Iglberger</p>
-            <div class="book-progress-wrap">
-              <div class="book-progress-bar" style="width:30%"></div>
+          </li>
+          <li>
+            <img src="https://covers.openlibrary.org/b/isbn/1098113160-M.jpg" alt="" loading="lazy">
+            <div>
+              <a href="https://www.amazon.ca/dp/1098113160" target="_blank" rel="noopener">C++ Software Design</a>
+              <span>Klaus Iglberger</span>
+              <span class="book-progress"><i style="width:30%"></i></span>
+              <span>3 / 10</span>
             </div>
-            <span class="book-progress-label">3 / 10</span>
-          </div>
+          </li>
+        </ul>
+        <div class="card-foot">
+          <p>Progress out of 10.</p>
         </div>
-
       </div>
     </div>
   </div>
@@ -425,9 +419,11 @@
   <!-- Three.js (global build, works with file:// protocol) -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="cables_data.js"></script>
-  <script src="main.js"></script>
-  <script src="room.js"></script>
-  <script src="scientist.js"></script>
+  <script src="main.js?v=3"></script>
+  <script src="gallery.js?v=4"></script>
+  <script src="room.js?v=6"></script>
+  <script src="dialogue.js?v=8"></script>
+  <script src="scientist.js?v=2"></script>
   <script src="cat.js"></script>
 </body>
 

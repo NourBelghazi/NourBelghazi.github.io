@@ -77,7 +77,8 @@
     if (screen !== shown) { if (screen === 1) { s = LENGTH * 0.35; speed = 0.42; clock = 0; } shown = screen; } // entrée en scène : il sort de derrière le trône
     clock += dt;
     // Avance par à-coups, comme une araignée : course, puis arrêt pour observer
-    const want = (clock % 5.2) < 3.7 ? 0.42 : 0;
+    const line = window.talk?.id === 'scientist' ? talk.line : -1; // dialogue.js
+    const want = line >= 7 ? 0.85 : (clock % 5.2) < 3.7 ? 0.42 : 0; // « And look at me now! » : il file
     speed += (want - speed) * (1 - Math.exp(-dt * 5)); s = (s + speed * dt) % LENGTH;
     const x = s / LENGTH * POSES, i0 = Math.floor(x) % POSES, a = i0 * ROW, b = (i0 + 1) % POSES * ROW, t = x - Math.floor(x);
     const flip = walk[a + 3] * walk[b + 3] + walk[a + 4] * walk[b + 4] + walk[a + 5] * walk[b + 5] + walk[a + 6] * walk[b + 6] < 0 ? -1 : 1;
@@ -92,8 +93,8 @@
       place(upper, i, hip, knee, up); place(blade, i, knee, leg.foot, out);
     });
     upper.instanceMatrix.needsUpdate = blade.instanceMatrix.needsUpdate = true;
-    // La tête suit le chat s'il est là, sinon le visiteur
-    target.copy(api.prey ?? camera.position); spider.updateMatrixWorld(); spider.worldToLocal(target);
+    // La tête suit le chat s'il est là, sinon le visiteur (dès qu'il lui parle)
+    target.copy(line < 2 && api.prey || camera.position); spider.updateMatrixWorld(); spider.worldToLocal(target);
     const yaw = clamp(Math.atan2(target.x, target.z), -1.2, 1.2);
     headYaw += (yaw - headYaw) * (1 - Math.exp(-dt * 6));
     // sur le dossier, il relève le visage vers nous
