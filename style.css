@@ -253,6 +253,63 @@ body {
   opacity: 1;
 }
 
+/* ── ROTATION DE LA PIÈCE ── */
+.turn-btn {
+  position: fixed;
+  top: 50%;
+  z-index: 14;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 72px;
+  font-size: 20px;
+  color: #ffb840;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 180, 60, 0.35);
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.turn-btn:hover,
+.turn-btn:focus-visible {
+  opacity: 1;
+  background: rgba(60, 35, 5, 0.75);
+}
+
+.turn-left { left: 14px; }
+.turn-right { right: 14px; }
+
+.look-hint {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  z-index: 14;
+  transform: translateX(-50%);
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: #ffb840;
+  text-shadow: 0 0 10px #000, 0 0 4px #000;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.look-hint.done { opacity: 0; }
+
+/* Petits écrans : boutons dans les coins du bas pour ne pas couvrir les objets */
+@media (max-width: 700px) {
+  .turn-btn {
+    top: auto;
+    bottom: 18px;
+    transform: none;
+    height: 56px;
+  }
+
+  .look-hint { bottom: 34px; font-size: 18px; letter-spacing: 1px; }
+}
+
 /* ── MODALS ── */
 .modal {
   position: fixed;
@@ -531,7 +588,7 @@ body {
     /* Base papier vieilli */
     linear-gradient(160deg, #f2e8cc 0%, #ede0b6 35%, #e8d9a8 65%, #ecddb0 100%);
   border-radius: 3px;
-  overflow: hidden;
+  overflow: hidden auto;
   box-shadow:
     0 2px 0 #c8a870,
     0 4px 1px rgba(0, 0, 0, 0.15),
@@ -591,7 +648,7 @@ body {
 .proj-screenshot {
   width: calc(100% - 48px);
   height: auto;
-  max-height: 420px;
+  max-height: min(420px, 42vh);
   object-fit: contain;
   object-position: center;
   display: block;
@@ -612,9 +669,20 @@ body {
   z-index: 1;
 }
 
+.proj-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .proj-footer .proj-link {
-  width: 100%;
+  flex: 1 1 220px;
   justify-content: center;
+}
+
+/* Icône GitHub seulement sur les liens GitHub */
+.proj-link:not([href*="github.com"])::before {
+  display: none;
 }
 
 /* Body — zone de texte */
@@ -800,7 +868,11 @@ body {
   margin-top: 4px;
 }
 
+.proj-credit { margin: 0 30px 18px; font-size: 11px; line-height: 1.5; color: #4a3520; }
+.proj-credit a { color: inherit; }
+
 .proj-play-btn {
+  flex-shrink: 0; white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 7px;

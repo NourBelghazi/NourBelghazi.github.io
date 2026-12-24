@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REAL-TIME 3D EDITOR — WebAssembly</title>
+  <link rel="stylesheet" href="../app.css">
+</head>
+
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="3D scene editor"></canvas>
+
+  <dialog id="chooser">
+    <h2 id="chooser-title"></h2>
+    <div id="samples"></div>
+    <label class="choice">From your computer…<input id="file" type="file" multiple hidden></label>
+    <button class="choice" id="cancel">Cancel</button>
+  </dialog>
+
+  <div id="loading" role="status">
+    <p id="status">LOADING…</p>
+    <progress id="progress" max="1" value="0"></progress>
+  </div>
+  <script src="../app.js"></script>
+  <script src="files.js"></script>
+  <script src="editor.js"></script>
+</body>
+
+</html>

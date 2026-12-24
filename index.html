@@ -130,6 +130,11 @@
   <div class="crosshair">+</div>
   <div id="hover-label" class="hover-label"></div>
 
+  <!-- Rotation de la pièce -->
+  <button class="turn-btn turn-left" data-turn="-1" aria-label="Turn left">◀</button>
+  <button class="turn-btn turn-right" data-turn="1" aria-label="Turn right">▶</button>
+  <div id="look-hint" class="look-hint">DRAG TO LOOK AROUND</div>
+
   <!-- ═══════════ MODALS ═══════════ -->
 
   <!-- CV Modal -->
@@ -230,19 +235,104 @@
     </div>
   </div>
 
-  <!-- RAY-TRACER Project Card -->
+  <!-- REAL-TIME 3D EDITOR Project Card -->
   <div class="modal" id="modal-postit" role="dialog" aria-modal="true">
-    <div class="modal-inner modal-project modal-project--noimg">
+    <div class="modal-inner modal-project">
       <button class="modal-close" data-close="modal-postit">✕</button>
       <div class="proj-body">
         <div class="proj-header">
-          <h2 class="proj-title">RAY-TRACER</h2>
-          <div class="proj-tags"><span>C++</span><span>In Progress</span></div>
+          <h2 class="proj-title">REAL-TIME 3D EDITOR</h2>
+          <div class="proj-tags"><span>C++</span><span>OpenGL</span><span>GLSL</span></div>
         </div>
-        <p class="proj-desc">A physically-based ray tracer in C++ — implements direct light transport, reflections and
-          shadow casting with custom math primitives. Work in progress.</p>
-        <a class="proj-link" href="https://github.com/NourBelghazi/ray-tracer" target="_blank" rel="noopener">View on
+        <p class="proj-desc">A 3D scene editor built as a team project — deferred rendering with a G-buffer, per-pixel
+          lighting and up to 64 dynamic lights, a ray tracer with refraction (Snell-Descartes, Fresnel) and soft
+          shadows, plus two non-photorealistic GLSL shading models: cartoon and Gooch.</p>
+        <div class="proj-play-row">
+          <a class="proj-play-btn" href="games/editor/index.html" target="_blank" rel="noopener">▶ RUN</a>
+          <span class="proj-play-note">The C++ app and its interface, compiled to WebAssembly. Best on a computer.</span>
+        </div>
+      </div>
+      <img class="proj-screenshot"
+        src="https://raw.githubusercontent.com/NourBelghazi/Ray_Tracer/HEAD/media/raytracing-render.gif"
+        alt="Real-time 3D editor: ray-traced render of a scene" loading="lazy">
+      <div class="proj-footer">
+        <a class="proj-link" href="https://github.com/NourBelghazi/Ray_Tracer" target="_blank" rel="noopener">View on
           GitHub →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REAL-TIME 3D RENDERER Project Card -->
+  <div class="modal" id="modal-renderer" role="dialog" aria-modal="true">
+    <div class="modal-inner modal-project">
+      <button class="modal-close" data-close="modal-renderer">✕</button>
+      <div class="proj-body">
+        <div class="proj-header">
+          <h2 class="proj-title">REAL-TIME 3D RENDERER</h2>
+          <div class="proj-tags"><span>C++20</span><span>DirectX 12</span><span>HLSL</span></div>
+        </div>
+        <p class="proj-desc">A real-time DirectX 12 renderer with explicit GPU resource management, state transitions
+          and CPU/GPU synchronization. Tangent-space normal mapping with per-pixel diffuse and specular lighting in
+          HLSL, inspected with PIX. Below: the same model without (left) and with (right) normal mapping.</p>
+        <div class="proj-play-row">
+          <a class="proj-play-btn" href="games/renderer/index.html" target="_blank" rel="noopener">▶ RUN</a>
+          <span class="proj-play-note">The C++ app and its interface, compiled to WebAssembly. DirectX 12 is ported to WebGL 2.</span>
+        </div>
+      </div>
+      <img class="proj-screenshot" src="assets/renderer-split.jpg" alt="Helmet rendered without and with normal mapping, side by side" loading="lazy">
+      <div class="proj-footer">
+        <a class="proj-link" href="https://github.com/NourBelghazi/normal-mapping-renderer" target="_blank" rel="noopener">View on GitHub →</a>
+      </div>
+      <p class="proj-credit">Room props: “<a href="https://sketchfab.com/3d-models/antique-chair-9405ab67fe28470bb324c1f7ca9e233c" target="_blank" rel="noopener">Antique chair</a>”
+        by <a href="https://sketchfab.com/darya-web" target="_blank" rel="noopener">Darya-web</a> and “<a href="https://sketchfab.com/3d-models/real-scientist-toilet-3c273a43bbba43b3bb342ff9623bb532" target="_blank" rel="noopener">Real Scientist Toilet</a>”
+        by <a href="https://sketchfab.com/Skibidi-toilet-maker" target="_blank" rel="noopener">skibidi toilet maker</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, optimised, trimmed and animated.</p>
+    </div>
+  </div>
+
+  <!-- FIELD SHIFT Project Card -->
+  <div class="modal" id="modal-fieldshift" role="dialog" aria-modal="true">
+    <div class="modal-inner modal-project">
+      <button class="modal-close" data-close="modal-fieldshift">✕</button>
+      <div class="proj-body">
+        <div class="proj-header">
+          <h2 class="proj-title">FIELD SHIFT</h2>
+          <div class="proj-tags"><span>Python</span><span>FastAPI</span><span>Three.js</span></div>
+        </div>
+        <p class="proj-desc">NASA Space Apps Challenge 2026 — Global Nominee and regional winner in Sherbrooke
+          (72 participants). A team-built app that recommends crop rotations adapted to climate projections, backed by a
+          19-page research paper evaluating the algorithm on six North American sites with NASA POWER and CMIP6 data.</p>
+      </div>
+      <img class="proj-screenshot" src="assets/fieldshift.jpg" alt="Field Shift home page" loading="lazy">
+      <div class="proj-footer">
+        <a class="proj-link" href="https://fieldshift-beta.vercel.app/#/accueil" target="_blank" rel="noopener">Open the app →</a>
+        <a class="proj-link" href="https://www.youtube.com/watch?v=FH_tDiDc9gg" target="_blank" rel="noopener">Watch the video →</a>
+      </div>
+      <p class="proj-credit">3D character: “<a href="https://sketchfab.com/3d-models/old-village-grandpa-stylized-character-c36bbe5b39364afc95a75ed6d9517e28" target="_blank" rel="noopener">Old Village Grandpa - Stylized Character</a>”
+        by <a href="https://sketchfab.com/atomizr" target="_blank" rel="noopener">atomizr</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, posed sitting.
+        Cat: “<a href="https://sketchfab.com/3d-models/secrete-agent-black-cat-female-116e2823f82e4960b69372a5099ed17f" target="_blank" rel="noopener">Secrete Agent Black Cat Female</a>”
+        by <a href="https://sketchfab.com/lawlietrecluze" target="_blank" rel="noopener">lawlietrecluze</a>, CC BY 4.0, rigged and animated.</p>
+    </div>
+  </div>
+
+  <!-- BLENDER Project Card -->
+  <div class="modal" id="modal-blender" role="dialog" aria-modal="true">
+    <div class="modal-inner modal-project">
+      <button class="modal-close" data-close="modal-blender">✕</button>
+      <div class="proj-body">
+        <div class="proj-header">
+          <h2 class="proj-title">BLENDER</h2>
+          <div class="proj-tags"><span>C++</span><span>Open Source</span></div>
+        </div>
+        <p class="proj-desc">Open-source contributions to Blender, the 3D creation suite.</p>
+        <p class="proj-desc"><strong>Nodes &amp; Physics</strong> — diagnosed and fixed a fluid simulation bug that made particles
+          disappear from the final render (C++).<br>
+          <strong>Geometry Nodes</strong> — debugged the pipeline that displays geometry data in the 3D viewport.<br>
+          <strong>VFX &amp; Video</strong> — diagnosed and fixed audio-video sync issues in the media encoding pipeline.</p>
+      </div>
+      <p class="proj-credit">Blackboard prop: “<a href="https://sketchfab.com/3d-models/cartoon-eye-16d4bbcec1c64a8799df4b22ff422c11" target="_blank" rel="noopener">Cartoon Eye</a>”
+        by <a href="https://sketchfab.com/MushyDay" target="_blank" rel="noopener">MushyDay</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+      <div class="proj-footer">
+        <a class="proj-link" href="https://projects.blender.org/Nour-Belghazi?tab=activity" target="_blank" rel="noopener">My contributions →</a>
       </div>
     </div>
   </div>
@@ -336,6 +426,9 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="cables_data.js"></script>
   <script src="main.js"></script>
+  <script src="room.js"></script>
+  <script src="scientist.js"></script>
+  <script src="cat.js"></script>
 </body>
 
 </html>

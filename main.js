@@ -11,7 +11,7 @@
     { html: '<span class="dim">> </span>Software Engineering — Université Laval  <span class="warn">2024–2028</span>' },
     { html: '<span class="dim">> </span><span class="warn">C++</span>  ·  Python  ·  Java  ·  JavaScript  ·  Vue.js  ·  Node.js' },
     { html: '<span class="dim">> </span>TA C++ avancé  ·  Games : <span class="hi">Pac-Man</span>  ·  <span class="hi">Dino</span>  ·  Snake' },
-    { html: '<span class="dim">> </span><span class="hi">Click objects</span> to explore — hover to identify' },
+    { html: '<span class="dim">> </span><span class="hi">Click objects</span> to explore — <span class="hi">drag</span> to look around' },
   ];
   let li = 0, ci = 0, raw = [];
   function tick() {
@@ -341,11 +341,11 @@ const postitTex = makeTex(512, 512, (ctx, w, h) => {
   ctx.beginPath(); ctx.moveTo(w * 0.28, 32); ctx.lineTo(w * 0.72, 32); ctx.stroke();
   // Texte noir bien lisible, grande police
   ctx.fillStyle = '#120800'; ctx.textAlign = 'center';
-  ctx.font = 'bold 58px "Courier New"'; ctx.fillText('RAY-TRACER', w / 2, 130);
-  ctx.font = 'bold 52px "Courier New"'; ctx.fillText('PROJECT', w / 2, 210);
-  ctx.font = 'bold 56px "Courier New"'; ctx.fillText('IN PROGRESS', w / 2, 290);
+  ctx.font = 'bold 58px "Courier New"'; ctx.fillText('REAL-TIME', w / 2, 130);
+  ctx.font = 'bold 52px "Courier New"'; ctx.fillText('3D EDITOR', w / 2, 210);
+  ctx.font = 'bold 56px "Courier New"'; ctx.fillText('C++ / OPENGL', w / 2, 290);
   ctx.font = 'bold 36px "Courier New"'; ctx.fillStyle = '#2a1400';
-  ctx.fillText('SEE YOU SOON', w / 2, 370);
+  ctx.fillText('CLICK TO VIEW', w / 2, 370);
   // Ombre légère bas et droite (relief)
   ctx.fillStyle = 'rgba(0,0,0,0.10)';
   ctx.fillRect(0, 0, 10, h); ctx.fillRect(w - 10, 0, 10, h); ctx.fillRect(0, h - 10, w, 10);
@@ -641,7 +641,6 @@ pln(0.15, 0.21, makePhong({ color: 0xe8e2c0 }), 1.88, DY + 0.135, 1.285);
     function place(sc, x, y, z, rx, ry, rz, m = mat) {
       const mesh = new THREE.Mesh(geo, m);
       mesh.scale.setScalar(sc); mesh.position.set(x, y, z); mesh.rotation.set(rx || 0, ry || 0, rz || 0);
-      mesh.frustumCulled = false;
       scene.add(mesh);
     }
     const SC = 0.018;
@@ -656,6 +655,12 @@ pln(0.15, 0.21, makePhong({ color: 0xe8e2c0 }), 1.88, DY + 0.135, 1.285);
     // Mur gauche (x ≈ -5.86)
     place(SC * 0.9, -5.86, 0.80, -1.6, 0, Math.PI / 2, -0.12);
     place(SC * 0.9, -5.86, 2.30, -1.6, 0, Math.PI / 2, -0.12);
+    // Mur gauche, derrière et autour du grand-père (le surplus passe derrière le mur du fond)
+    [2.2, 4.9].forEach(z => [0.75, 2.25].forEach(y => place(SC * 0.9, -5.86, y, z, 0, -Math.PI / 2, 0)));
+    // Mur derrière le joueur
+    place(SC * 0.9, -3.9, 2.95, 5.44, 0, 0, 0.05);
+    place(SC * 0.9, 0.3, 3.75, 5.44, 0, 0, 0.03);
+    window.wallModelReady?.(geo, mat); // boîtiers où arrivent les câbles du plafond (room.js)
     // Mur droit (x ≈ +5.88) — même SC que mur du fond = ~4.2m de couverture/instance
     // 3 positions Z × 2 rangées Y → couverture complète sans vide
     place(SC, 5.88, 0.70, -3.2, 0, -Math.PI / 2, 0.10);
@@ -767,7 +772,7 @@ pln(0.15, 0.21, makePhong({ color: 0xe8e2c0 }), 1.88, DY + 0.135, 1.285);
       [-1.1, 0.9, Math.PI - 0.18, -0.40],
     ];
 
-    instances.forEach(([dx, dz, ry, rz]) => {
+    const bundles = instances.map(([dx, dz, ry, rz]) => {
       const grp = new THREE.Group();
       grp.position.set(OX + dx, OY, OZ + dz);
       // rx=PI/2 : node-transform Sketchfab. ry=PI : câble pointe droite. rz<0 : monte.
@@ -781,7 +786,9 @@ pln(0.15, 0.21, makePhong({ color: 0xe8e2c0 }), 1.88, DY + 0.135, 1.285);
       });
 
       scene.add(grp);
+      return grp;
     });
+    window.extendCables?.(bundles, matCT); // suite des câbles autour de la pièce (room.js)
 
     console.log('✅ cablesTombants: left→upper-right sweep');
   } catch (e) { console.error('❌ cablesTombants load failed:', e); }
@@ -1266,7 +1273,7 @@ const LABELS = {
   casque: 'BATIBLOC PROJECT',
   livres: 'BOOKS',
   ordi: 'PRODUCT CATALOG MANAGER',
-  postit: 'RAY-TRACER PROJECT',
+  postit: 'REAL-TIME 3D EDITOR',
 };
 // Flag caché pour éviter document.querySelector à chaque événement
 let _modalOpen = false;
@@ -1281,22 +1288,30 @@ const hitTargets = [cvHit, ...tapeMeshes.map(t => { const h = t.grp.children.fin
 const _colorOn = new THREE.Color(0x221400);
 const _colorOff = new THREE.Color(0x000000);
 
+// Objet visé ; le chat passe avant les zones cliquables larges qui l'entourent
+function clickedId(hits) {
+  if (hits.some(h => h.object.userData.clickId === 'github')) return 'github';
+  let o = hits[0]?.object; while (o && !o.userData.clickId) o = o.parent;
+  return o?.userData.clickId || null;
+}
+
 // Throttle du mousemove via rAF : le raycasting ne tourne qu'une fois par frame max
 let _rafMousePending = false;
 let _lastMouseX = 0, _lastMouseY = 0;
+let _overCanvas = true; // false quand la souris survole un bouton
 window.addEventListener('mousemove', e => {
+  _overCanvas = e.target === renderer.domElement;
   _lastMouseX = e.clientX; _lastMouseY = e.clientY;
   if (_rafMousePending) return;
   _rafMousePending = true;
   requestAnimationFrame(() => {
     _rafMousePending = false;
-    if (_modalOpen) { lblEl.classList.remove('visible'); return; }
+    if (_modalOpen || !_overCanvas || window.look?.dragging) { lblEl.classList.remove('visible'); return; }
     mouse.x = (_lastMouseX / window.innerWidth) * 2 - 1;
     mouse.y = -(_lastMouseY / window.innerHeight) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
     const hits = raycaster.intersectObjects(hitTargets, true);
-    let id = null;
-    if (hits.length) { let o = hits[0].object; while (o && !o.userData.clickId) o = o.parent; id = o?.userData?.clickId || null; }
+    const id = clickedId(hits);
     if (id !== hoverID) { hoverID = id; document.body.style.cursor = id ? 'pointer' : 'crosshair'; }
     if (id) { lblEl.textContent = LABELS[id] || id; lblEl.style.left = _lastMouseX + 'px'; lblEl.style.top = _lastMouseY + 'px'; lblEl.classList.add('visible'); }
     else lblEl.classList.remove('visible');
@@ -1345,16 +1360,17 @@ function _playCan(ac) {
 }
 
 window.addEventListener('click', e => {
-  if (_modalOpen) return; // cache flag, plus rapide que querySelector
+  if (_modalOpen || e.target !== renderer.domElement) return; // modal ouvert ou clic sur un bouton
+  if (window.look?.dragged) { window.look.dragged = false; return; } // fin d'un glissement, pas un clic
   mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(mouse, camera);
   const hits = raycaster.intersectObjects(hitTargets, true);
-  if (!hits.length) return;
-  let o = hits[0].object; while (o && !o.userData.clickId) o = o.parent;
-  if (!o?.userData?.clickId) return;
-  if (o.userData.clickId === 'monster') { playPscht(); return; }
-  openModal(o.userData.clickId);
+  const id = clickedId(hits);
+  if (!id) return;
+  if (id === 'monster') { playPscht(); return; }
+  if (id === 'github') { window.open('https://github.com/NourBelghazi', '_blank', 'noopener'); window.cat?.calm(); return; } // le chat, qui se calme ensuite
+  openModal(id);
 });
 
 // ── ANIMATION LOOP ────────────────────────────────────
@@ -1386,6 +1402,7 @@ function animate() {
     }
   }
 
+  window.look?.update(); // rotation de la caméra (room.js)
   renderer.render(scene, camera);
   // Afficher le bouton ENTER quand la scène est prête (au moins 5s)
   if (!window._introHidden) {

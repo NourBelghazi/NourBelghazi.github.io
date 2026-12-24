@@ -1,0 +1,87 @@
+/* Page commune aux applications C++ compilées en WebAssembly */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #0d0b08;
+}
+
+#canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  outline: none;
+  touch-action: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: #0d0b08;
+  color: #ffb840;
+  font: 700 16px/1.5 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+#loading.hidden {
+  display: none;
+}
+
+#progress {
+  width: min(320px, 70vw);
+  accent-color: #ffb840;
+}
+
+/* Choix d'un fichier (éditeur 3D) */
+#chooser {
+  margin: auto;
+  width: min(340px, 90vw);
+  padding: 22px;
+  color: #e8e8e8;
+  background: #2a2a2e;
+  border: 1px solid #55555c;
+  border-radius: 4px;
+  font: 15px/1.4 system-ui, sans-serif;
+}
+
+#chooser::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#chooser h2 {
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.choice {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: #3e3e44;
+  border: 1px solid #55555c;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.choice:hover,
+.choice:focus-visible {
+  background: #0082c8;
+}
